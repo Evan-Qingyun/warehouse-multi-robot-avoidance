@@ -1,5 +1,23 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
 .ipynb_checkpoints/
-results/
-figures/
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.env
+
+# results/: 默认忽略中间产物，只放行最终交付的主表与消融表
+results/*
+!results/main_table.csv
+!results/ablation_*.csv
+!results/README.md
+results/tmp/
+
+# figures/: 只放行最终交付物 figures/final/，中间图放 figures/tmp/
+figures/*
+!figures/final/
+!figures/final/**
+!figures/README.md
+figures/tmp/
