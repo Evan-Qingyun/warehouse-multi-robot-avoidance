@@ -50,11 +50,11 @@ class GridMap:
     scene_type: str  # "crossroad" / "narrow" / "warehouse"
 ```
 
-### 2.2 建议的 JSON 场景格式
+### 2.2 统一的 JSON 场景格式（已确定）
 
 `data/scenes/` 下每个场景一个 JSON 文件。JSON 的键只能是字符串，所以 `map_loader.py` 加载时要把机器人编号转成 `int`，把坐标列表转成 `tuple`，把障碍列表转成 `set`。
 
-示例 `data/scenes/crossroad.json`（只是一个起点，A 可自行调整地图尺寸和起终点）：
+字段名和类型固定如下；地图尺寸和起终点由 A 按场景要求设计。示例 `data/scenes/crossroad.json`：
 
 ```json
 {
@@ -71,7 +71,7 @@ class GridMap:
 
 ### 2.3 三类场景的设计要求
 
-每个场景先做 **1 张固定地图**，尺寸小型（建议 5×5 到 12×12）、机器人 2—4 台，保证可复现。
+每个场景固定 **1 张地图**、使用 2—4 台机器人，保证可复现；地图尺寸保持小型（推荐 5×5 到 12×12）。
 
 | `scene_type` | 地图特征 | 希望暴露的基线问题 | 建议机器人 |
 |---|---|---|---|
@@ -84,7 +84,7 @@ class GridMap:
 - 起点、终点在地图内且不在障碍上；不同机器人的起点不重复、终点不重复；起点与任何机器人终点不要重合（避免一开始就“到达”）。
 - 每台机器人在只考虑静态障碍时都至少有一条到终点的路。
 - 地图文件保持小、固定，不要把随机种子每次改变；后续如果做多组随机地图，另存并在报告中说明。
-- 三类场景的文件名建议就是 `crossroad.json`、`narrow.json`、`warehouse.json`。
+- 三类场景的文件名固定为 `crossroad.json`、`narrow.json`、`warehouse.json`。
 - 起点/终点配置固定后不要随意改，否则 B/C/D 的实验结果无法比较。
 
 ### 2.4 关于 MovingAI 公开地图（可选，不阻塞主线）
@@ -111,7 +111,7 @@ git push -u origin feat/A-map
 
 ### 第 2 步：写 `map_loader.py`
 
-建议提供这些函数：
+公共函数接口（已确定，见总览 3.5）：
 
 ```python
 from pathlib import Path
@@ -149,7 +149,7 @@ python -c "from map_loader import load_scene; g=load_scene('crossroad'); print(g
 
 ### 第 4 步：实现 `independent_astar.py`
 
-建议接口：
+公共接口（已确定，见总览 3.5）：
 
 ```python
 from interfaces import GridMap, PlanResult
@@ -187,7 +187,7 @@ while open 非空:
 
 ### 第 5 步：实现 `path_io.py`
 
-建议接口：
+公共接口（已确定，见总览 3.5）：
 
 ```python
 from interfaces import PlanResult

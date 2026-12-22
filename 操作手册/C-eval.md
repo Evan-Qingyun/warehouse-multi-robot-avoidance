@@ -38,7 +38,7 @@
 
 ### 2.1 冲突检测器 `conflict_detector.py`
 
-建议接口：
+公共接口（已确定，见总览 3.5）：
 
 ```python
 from interfaces import ConflictEvent
@@ -117,7 +117,7 @@ paths = {0: [(0, 0), (1, 0)], 1: [(4, 4), (3, 4), (2, 4), (1, 0)]}
 
 ### 2.3 指标 `metrics.py`
 
-建议接口：
+内部函数（由 C 实现，供 `batch_runner.py` 使用）：
 
 ```python
 def path_waits(path) -> int: ...
@@ -143,7 +143,7 @@ def compute_eval_row(scene, planner_name, grid, plan) -> EvalRow: ...
 | `scene` | `crossroad` / `narrow` / `warehouse` |
 | `planner` | 与配置名对应，如 `independent_astar`、`cooperative_time`、`cooperative_dual_w1` |
 | `conflicts` | `len(detect_conflicts(plan.paths))` |
-| `success_rate` | 当前每个场景固定一组起终点：所有机器人都到达终点且 conflicts==0 取 `1.0`，否则 `0.0`；以后做多轮时按“全部机器人无冲突到达的轮次比例”扩展并写清文档 |
+| `success_rate` | 每个场景固定一组起终点：所有机器人都到达终点且 `conflicts == 0` 取 `1.0`，否则 `0.0` |
 | `makespan` | `plan.makespan`（应为 max(len(path)-1)） |
 | `total_turns` | 所有机器人转弯数之和 |
 | `total_waits` | 所有机器人等待步数之和 |
@@ -152,7 +152,7 @@ def compute_eval_row(scene, planner_name, grid, plan) -> EvalRow: ...
 
 ### 2.4 批量评测 `batch_runner.py`
 
-建议接口/命令：
+统一命令：
 
 ```bash
 python batch_runner.py --out results/main_table.csv
@@ -164,9 +164,9 @@ python batch_runner.py --out results/ablation_weights.csv --config ablation_conf
 | planner 名称 | 调用 | 角色 |
 |---|---|---|
 | `independent_astar` | A 的 `plan_independent(grid)` | 有冲突的基线 |
-| `cooperative_time` | B 的 `plan_cooperative(grid, weights=CostWeights(1,0,0,0))` | 纯时间协同基线，应 0 冲突 |
-| `cooperative_dual_w1` | 双目标权重 1，可开启 resolver | 主方法 |
-| `cooperative_dual_w2`（消融） | 双目标权重 2 | 权重对比/消融 |
+| `cooperative_time` | B 的 `plan_cooperative(grid, weights=pure_time, use_resolver=False)` | 纯时间协同基线，应 0 冲突 |
+| `cooperative_dual_w1` | B 的 `plan_cooperative(grid, weights=dual_w1, use_resolver=True)` | 主方法 |
+| `cooperative_dual_w2`（消融） | B 的 `plan_cooperative(grid, weights=dual_w2, use_resolver=True)` | 权重对比/消融 |
 
 流程：
 
@@ -197,7 +197,7 @@ write_csv(rows, out_path)
 - 需要给 D 提供主表与真实路径案例对应关系：建议对每个 `(scene,planner)` 可选保存一份真实 `PlanResult` 到 `results/tmp/cases/<scene>_<planner>.json`（用 A 的 `path_io.save_plan`）；如果要入库为正式案例，先找组长确认 `.gitignore` 白名单。不要手工伪造案例。
 - 可加 `--config ablation_configs/ablation.json` 读取 2—3 组权重/开关；配置文件名放 `ablation_configs/`，建议 JSON 至少包含名字和权重字段，并确保和 B 的 `CostWeights` 对应。
 
-### 2.5 消融与失败归因（第二、三周）
+### 2.5 消融与失败归因
 
 做 2—3 组即可，不要无限调参：
 

@@ -154,7 +154,7 @@ python run_pipeline.py --animate        # 或你设计的等价命令
 
 1. 对每个 `plan` 调 `events = detect_conflicts(plan.paths)`；不要自己写另一套判定，也不要改 C 的事件。
 2. 按 `event.time` 在对应帧把冲突格/冲突机器人标红。顶点冲突在 `event.position` 的格子画红框/红色闪光；边冲突可把两台车所在的两个格子高亮，并显示“swap at t -> t+1”。
-3. 读取 `plan.decision_log`（B 约定字段，如 `time`, `with_robot`, `position`, `wait_option_cost`, `detour_option_cost`, `chosen`）；在有决策的帧旁显示 `wait vs detour: chose detour` 之类的提示，数值用日志原值。
+3. 读取 `plan.decision_log`，字段固定为总览 3.7 的 `time`, `with_robot`, `position`, `wait_option_cost`, `detour_option_cost`, `chosen`, `reason`；在有决策的帧旁显示 `wait vs detour: chose detour` 之类的提示，数值用日志原值。
 4. 动画标题里的 `conflicts` 等数字要与 C 的 `results/main_table.csv` 对应行一致；建议从主表读 `EvalRow` 并用它驱动标题，再断言与本次 `plan` 计算结果一致。
 
 ### 第 4 步：接成真正的一键入口
@@ -215,7 +215,7 @@ git push
 - [ ] 至少一张 mock 数据 GIF 和最终三类场景的真实对比 GIF；若真实场景只能先完成一部分，至少保证 1—2 个核心场景并如实说明。
 - [ ] 动画标题/HUD 包含 conflicts、makespan、等待步；数字与 C 的 `results/main_table.csv` 对应行一致。
 - [ ] 独立 A* 的冲突帧被红色高亮；协同方法无冲突时标题冲突数为 0；边冲突位置/时刻符合总览约定。
-- [ ] 若 B 已有 `decision_log`，动画/窗口能显示所选等待/绕路及代价；如果没有该字段要优雅不显示，不能崩。
+- [ ] `decision_log` 非空时，动画/窗口显示所选等待/绕路、代价与 `reason`；为空时正常显示无决策，不能崩。
 - [ ] 输出的最终 GIF、图表只放 `figures/final/`；临时帧放 `figures/tmp/` 未提交。
 - [ ] 只改了自己分支上的负责文件；未直接改 `interfaces.py`、README、.gitignore。
 - [ ] 已 push `feat/D-viz` 并提 PR 到 `dev`。
@@ -226,7 +226,7 @@ git push
 - **从 A**：`load_scene(scene)` 的 `GridMap` 用于画地图/起点终点。
 - **从 B**：`plan_cooperative(grid, weights=...)` 的 `PlanResult`：paths 用于画面，decision_log 用于提示，wait_steps/turn_count/makespan 用于标题/HUD。
 - **从 C**：`detect_conflicts(plan.paths)` 的 `ConflictEvent` 用于红色高亮；`results/main_table.csv` 的 `EvalRow` 用于标题/图表；需要真实案例 JSON 时和 C 约定输出路径。
-- 如果接口字段要增加（例如 decision_log 的键），先在群里确认，由 B 定字段、你按约定读取，不要把猜测写死在动画里。
+- `decision_log` 等接口字段已由总览第 3 节固定；如确需新增字段，由组长统一修订总览和 `interfaces.py`，你按最新约定读取，并对空决策日志做兼容。
 
 ## 6. 常见坑
 

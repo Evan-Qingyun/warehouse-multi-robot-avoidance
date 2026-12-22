@@ -22,7 +22,8 @@ def mock_plan(m: GridMap):
         0: [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0)],
         1: [(4, 4), (3, 4), (2, 4), (1, 4), (0, 4)],
     }
-    return PlanResult(paths=paths, makespan=5, wait_steps={0: 0, 1: 0}, turn_count={0: 0, 1: 0})
+    makespan = max(len(path) - 1 for path in paths.values())
+    return PlanResult(paths=paths, makespan=makespan, wait_steps={0: 0, 1: 0}, turn_count={0: 0, 1: 0})
 
 
 if __name__ == "__main__":
