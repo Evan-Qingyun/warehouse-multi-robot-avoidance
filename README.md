@@ -4,6 +4,24 @@
 
 主线算法与仿真全部在 CPU 上运行；学习型权重/冲突决策只是可选增强，不是本阶段的必做内容。
 
+## 文件清单与用途
+
+当前仓库的文件及用途如下；A/B/C/D 的算法模块会在对应成员开发时新增。
+
+| 文件 | 用途 |
+|---|---|
+| [`.gitignore`](.gitignore) | Git 忽略规则：忽略 Python 缓存、虚拟环境和临时输出，只放行最终主表、消融表与最终图表。 |
+| [`README.md`](README.md) | 项目总说明：项目目标、分支约定、文件归属、GitHub 协作流程、运行方法与文件清单。 |
+| [`interfaces.py`](interfaces.py) | 公共数据接口：定义 `GridMap`、`PlanResult`、`ConflictEvent`、`EvalRow` 四个共享数据结构。 |
+| [`run_pipeline.py`](run_pipeline.py) | 项目统一运行入口：当前为 mock 自检骨架，之后由 D 扩展为真实模块的串联入口。 |
+| [`results/README.md`](results/README.md) | 实验结果目录说明：主表、消融表的命名、字段与提交约定。 |
+| [`figures/README.md`](figures/README.md) | 图表目录说明：最终动画/图片与中间渲染文件的存放约定。 |
+| [`操作手册/README.md`](操作手册/README.md) | 操作手册总入口：四人分工索引、全组统一约定、任务依赖与 Git 协作教程。 |
+| [`操作手册/A-map.md`](操作手册/A-map.md) | A 的工作手册：地图与独立 A* 的工作内容、实现步骤、验收清单与答辩要点。 |
+| [`操作手册/B-planner.md`](操作手册/B-planner.md) | B 的工作手册：预约表、Space-Time A*、双目标代价与等待/绕路决策的教程。 |
+| [`操作手册/C-eval.md`](操作手册/C-eval.md) | C 的工作手册：独立冲突检测、指标统计、批量评测与消融的教程。 |
+| [`操作手册/D-viz.md`](操作手册/D-viz.md) | D 的工作手册：对比动画、统一入口、可选 pygame 演示与报告整合教程。 |
+
 ## 1. 分支约定
 
 | 分支 | 用途 | 规则 |

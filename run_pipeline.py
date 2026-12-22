@@ -1,3 +1,9 @@
+"""项目统一运行入口（当前为 mock 骨架）。
+
+用途：按数据流串联地图加载、协同规划、冲突检测、批量评测和可视化；
+当前只使用模拟地图与模拟路径，运行后输出 pipeline mock OK 用于自检。
+"""
+
 from interfaces import GridMap, PlanResult, ConflictEvent, EvalRow
 
 

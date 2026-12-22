@@ -1,3 +1,9 @@
+"""公共数据接口定义。
+
+用途：定义 A/B/C/D 四个模块共享的数据结构（GridMap、PlanResult、
+ConflictEvent、EvalRow），保证地图、规划结果、冲突事件和评测字段一致。
+"""
+
 from dataclasses import dataclass, field
 from typing import Dict, List, Tuple, Set, Any
 
