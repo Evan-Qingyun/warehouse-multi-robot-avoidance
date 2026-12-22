@@ -103,3 +103,13 @@ python run_pipeline.py
 ```
 
 当前为第一周 mock 骨架，正常输出 `pipeline mock OK`。
+
+## 9. 四人工作手册
+
+每位成员的工作内容、分步骤教程、验收清单和答辩要点见 `docs/roles/`：
+
+- [总览与全组统一约定](docs/roles/README.md)
+- [A：地图与独立 A* 基线](docs/roles/A-map.md)
+- [B：协同 A* 与双目标代价](docs/roles/B-planner.md)
+- [C：独立冲突检测与批量评测](docs/roles/C-eval.md)
+- [D：仿真、集成与报告](docs/roles/D-viz.md)
