@@ -16,11 +16,13 @@
 
 ### 1.1 工作内容总表
 
-| 阶段 | 工作内容 | 产出 | 完成标准 |
+| 任务 | 具体要做什么 | 产出 | 完成标准 |
 |---|---|---|---|
-| 第一周（重点） | 独立冲突检测器（顶点冲突、边冲突）；基础统计函数；合成路径单测 | `conflict_detector.py`、`metrics.py` 初版、`tests/test_C_*.py` | 顶点、边、等待、不同路径长度等样例均判定正确；对 A 的独立 A* 路径能报出冲突 |
-| 第二周 | 批量评测脚本，跑三类场景 × 三种规划器；生成主表；读取 B 的权重配置 | `batch_runner.py`、`results/main_table.csv` | 主表完整包含 `EvalRow` 字段；独立 A* 有冲突、协同 A* 为 0；动画案例可追溯到主表真实行 |
-| 第三周 | 2—3 组权重消融、失败归因（顶点/边等）、统计表定稿；配合报告 | `results/ablation_*.csv`、失败案例清单、分析与图表数据 | 消融表可复现；能解释指标变化和失败原因；报告中的数字与主表一致 |
+| 必做 1：独立冲突检测器 | 只看路径检测顶点冲突和边冲突，输出冲突事件列表；写合成路径单元测试 | `conflict_detector.py`、`tests/test_C_*.py` | 顶点、边、等待、路径长度不同等样例均判定正确；对 A 的独立 A* 路径能报出冲突 |
+| 必做 2：指标统计与校核 | 计算等待、转弯、makespan；把检测结果整理成 `EvalRow`；校验 B 的统计 | `metrics.py` | 统计口径与总览一致；能发现并报告与 B 统计不一致的情况 |
+| 必做 3：批量评测主表 | 编写批量入口，用同一批起终点跑三类场景 × 多种规划器，写出完整 CSV | `batch_runner.py`、`results/main_table.csv` | 主表字段完整；独立 A* 有冲突、协同 A* 为 0；动画案例可追溯到主表真实行 |
+| 必做 4：权重消融 | 用 `ablation_configs/` 配置 2—3 组权重或开关并运行对比 | `results/ablation_*.csv` | 消融表可复现；能作为权衡曲线的数据来源 |
+| 必做 5：失败归因与交付 | 统计顶点/边冲突占比和失败案例；整理分析结果供报告和 D 使用 | 失败案例清单、分析与图表数据、报告评测章节 | 能解释指标变化和失败原因；报告数字与主表一致 |
 
 ### 1.2 你不负责的内容
 
@@ -219,7 +221,7 @@ git push -u origin feat/C-eval
 
 ### 第 2 步：先写冲突检测器和测试（不依赖任何人）
 
-第一周的检测器完全可以在 A/B 未完成时开发：用自己构造的 `paths` 字典跑通 2.2 的样例。不要等别人！
+检测器不依赖 A/B 的规划实现，可以在它们完成前开发：用自己构造的 `paths` 字典跑通 2.2 的样例。不要等别人！
 
 ```bash
 python -m unittest discover -s tests -p "test_C_*.py" -v
@@ -255,7 +257,7 @@ for rid, path in plan.paths.items():
 
 ### 第 4 步：写 `batch_runner.py`（等 A/B 最小接口可用后）
 
-第一周可以先用 mock/单 planners 跑通；第二周接入真实 B：
+在 B 尚未就绪时可以先用 mock/单 planners 跑通；B 的接口可用后接入真实模块：
 
 - `from cost_model import CostWeights`（或 B 实际类名）构造权重；
 - 调 `plan_cooperative(grid, weights=weights)`；
@@ -302,7 +304,7 @@ git push
 - [ ] `metrics.py` 能独立计算等待、转弯、makespan，并能发现与 B 统计的不一致。
 - [ ] `batch_runner.py` 使用 A/B 的真实接口，同一批场景和起终点比较多种 planner，生成正确 CSV 表头。
 - [ ] `results/main_table.csv` 完整，独立 A* 有冲突，协同 A* 为 0 且路径合法，失败情况有记录。
-- [ ] 至少 2—3 组权重消融与冲突类型归因（第二、三周完成）。
+- [ ] 至少 2—3 组权重消融与冲突类型归因。
 - [ ] 只改了自己分支上的负责文件；没有直接改 `interfaces.py`/`run_pipeline.py`/README/.gitignore。
 - [ ] 已 push `feat/C-eval` 并提 PR 到 `dev`。
 

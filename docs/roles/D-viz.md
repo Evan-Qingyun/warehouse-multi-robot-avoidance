@@ -16,11 +16,13 @@
 
 ### 1.1 工作内容总表
 
-| 阶段 | 工作内容 | 产出 | 完成标准 |
+| 任务 | 具体要做什么 | 产出 | 完成标准 |
 |---|---|---|---|
-| 第一周（重点） | 定动画数据接口；matplotlib 画单帧/逐帧；用 mock 路径生成第一张 GIF；完善 `run_pipeline.py` CLI 骨架 | `animate.py` 初版、更新后的 `run_pipeline.py`、`figures/final/` 第一张 GIF | 能用 mock 数据生成 GIF；标题含冲突数/makespan/等待步；`python run_pipeline.py` 仍正常 |
-| 第二周 | 接入真实 A/B/C 数据；独立 A* / 纯时间协同 / 双目标协同并排对比；读取 `ConflictEvent` 红色高亮和 `decision_log` 提示；标题指标与 `results/main_table.csv` 一致 | 真实对比动画/GIF、集成入口可用 | 一键或一条命令跑场景并出图；动画案例来自 C 主表真实行 |
-| 第三周 | 可选 pygame 演示；整理报告图表、截图、架构图；报告统稿与答辩彩排 | `pygame_demo.py`（可选）、报告与答辩材料 | 可现场演示一个“绕路但成功错车”的真实案例；报告数字与 CSV 一致 |
+| 必做 1：动画与数据接口 | 定义动画输入的数据接口；用 matplotlib 画静态地图、单帧和逐帧动画；用 mock 路径导出第一张 GIF | `animate.py` 初版、`figures/final/` 第一张 GIF | 能用 mock 数据生成 GIF；标题含冲突数、makespan、等待步；`python run_pipeline.py` 仍正常 |
+| 必做 2：真实数据对比动画 | 接入 A/B/C 的真实数据；把独立 A*、纯时间协同、双目标协同并排对比；用 `ConflictEvent` 红色高亮，用 `decision_log` 提示等待/绕路；标题指标与 `results/main_table.csv` 一致 | 真实对比动画/GIF、图表 | 动画案例来自 C 主表真实行；冲突位置/时刻正确；标题数字与主表一致 |
+| 必做 3：统一入口 | 完善 `run_pipeline.py` 的命令行参数和调用链，串起加载地图、规划、检测、统计与出图 | `run_pipeline.py` | 一条命令能跑指定场景并出图；默认 smoke 检查仍通过；`--help` 说明清楚 |
+| 必做 4：报告与答辩 | 整理报告图表、截图、系统架构图；统稿并核对所有数字；准备“绕路但成功错车”的真实演示案例 | 报告与答辩材料 | 报告数字与 CSV 一致；动画、主表、文字描述能互相追溯 |
+| 可选增强 | 用 pygame 做轻量现场演示窗口（正常/等待/冲突颜色、HUD、单步/自动播放） | `pygame_demo.py` | 不影响 matplotlib 主线和报告交付 |
 
 ### 1.2 你不负责的内容
 
@@ -59,7 +61,7 @@
 
 当前 `run_pipeline.py` 只有 `mock_map()`、`mock_plan()` 和打印 `pipeline mock OK`。你要在保持原默认行为可用的前提下扩展它：
 
-建议第一周先做 CLI/函数结构：
+先设计 CLI/函数结构：
 
 ```bash
 python run_pipeline.py                         # 保持最简自检，输出 pipeline mock OK
@@ -81,7 +83,7 @@ load_scene(scene)                    # A
 
 注意：
 
-- 别人的接口可能第一周还没合入 `dev`；可以用 `try/except ImportError` 或“模块未就绪时先使用 mock”的提示，但最终版应该直接调用真实模块并报错清晰。
+- 别人的接口可能尚未合入 `dev`；可以用 `try/except ImportError` 或“模块未就绪时先使用 mock”的提示，但最终版应该直接调用真实模块并报错清晰。
 - 不复制粘贴算法到 `run_pipeline.py`；你只是编排调用。
 - 你可以改 `run_pipeline.py`，但 `interfaces.py` 归组长；需要新字段时在群里说。
 - 如要增加保存案例 JSON 的命令行开关，和 C 约定路径；临时案例放 `results/tmp/`（已被忽略），要入库的最终案例先找组长确认白名单。
@@ -132,7 +134,7 @@ def animate_comparison(grid, plans_by_name, conflicts_by_name,
 1. 先只画静态地图：白底网格、黑色障碍、起点/终点标记。
 2. 再画第 `t=0` 帧的所有机器人圆形/散点与 `R0/R1` 标签，保存一帧 PNG 检查位置正确。
 3. 写 `draw_frame`，用 `FuncAnimation(fig, update, frames=range(makespan+1), interval=500)` + `PillowWriter(fps=2)` 保存到 `figures/final/` 的 GIF。
-4. 标题加上场景、planner、冲突数、makespan、等待步；第一周这些数据可来自 mock。
+4. 标题加上场景、planner、冲突数、makespan、等待步；真实模块未就绪时这些数据可来自 mock。
 5. 在 `run_pipeline.py` 增加 `--animate` 路径：先用 mock 生成 `figures/final/mock_demo.gif` 证明管线通了；但最终交付的动画要用真实场景。
 
 最小验证代码：
@@ -155,7 +157,7 @@ python run_pipeline.py --animate        # 或你设计的等价命令
 
 ### 第 4 步：接成真正的一键入口
 
-第二周等 A/B/C 的模块合入后，把 `run_pipeline.py` 改为：输入 `--scene`、`--planner`（或 `--compare`），调用真实模块，输出 GIF、打印指标，并可选把对应主表行打印出来。`run_pipeline.py` 默认的 smoke 测试保持简单可运行。
+A/B/C 的模块合入后，把 `run_pipeline.py` 改为：输入 `--scene`、`--planner`（或 `--compare`），调用真实模块，输出 GIF、打印指标，并可选把对应主表行打印出来。`run_pipeline.py` 默认的 smoke 测试保持简单可运行。
 
 建议 `--help` 写清楚每个选项和输出文件位置，其他组员/老师可照 README 或 `--help` 复现。
 
@@ -208,7 +210,7 @@ git push
 
 - [ ] `python run_pipeline.py` 默认 smoke 仍能运行，不破坏别人的测试。
 - [ ] `animate.py` 能仅用 `GridMap`/`PlanResult`/`ConflictEvent` 等真实数据生成 GIF；不需要手工干预路径。
-- [ ] 至少一张 mock 阶段 GIF 和最终三类场景的真实对比 GIF（或按时间保底的 1—2 个场景）。
+- [ ] 至少一张 mock 数据 GIF 和最终三类场景的真实对比 GIF；若真实场景只能先完成一部分，至少保证 1—2 个核心场景并如实说明。
 - [ ] 动画标题/HUD 包含 conflicts、makespan、等待步；数字与 C 的 `results/main_table.csv` 对应行一致。
 - [ ] 独立 A* 的冲突帧被红色高亮；协同方法无冲突时标题冲突数为 0；边冲突位置/时刻符合总览约定。
 - [ ] 若 B 已有 `decision_log`，动画/窗口能显示所选等待/绕路及代价；如果没有该字段要优雅不显示，不能崩。
