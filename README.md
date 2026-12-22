@@ -104,12 +104,12 @@ python run_pipeline.py
 
 当前为 mock 骨架，正常输出 `pipeline mock OK`。
 
-## 9. 四人工作手册
+## 9. 操作手册
 
-每位成员的工作内容、分步骤教程、验收清单和答辩要点见 `docs/roles/`：
+每位成员的工作内容、分步骤教程、验收清单和答辩要点见 [`操作手册/`](操作手册/README.md)：
 
-- [总览与全组统一约定](docs/roles/README.md)
-- [A：地图与独立 A* 基线](docs/roles/A-map.md)
-- [B：协同 A* 与双目标代价](docs/roles/B-planner.md)
-- [C：独立冲突检测与批量评测](docs/roles/C-eval.md)
-- [D：仿真、集成与报告](docs/roles/D-viz.md)
+- [操作手册总览与全组统一约定](操作手册/README.md)
+- [A：地图与独立 A* 基线](操作手册/A-map.md)
+- [B：协同 A* 与双目标代价](操作手册/B-planner.md)
+- [C：独立冲突检测与批量评测](操作手册/C-eval.md)
+- [D：仿真、集成与报告](操作手册/D-viz.md)

@@ -6,7 +6,7 @@
 >
 > **负责文件**：`map_loader.py`、`independent_astar.py`、`path_io.py`、`data/scenes/`（测试可放 `tests/test_A_*.py`）
 
-开始前请先读 [总览与统一约定](README.md) 和仓库根目录 [README.md](../../README.md)。本手册中的时间、坐标、路径口径均以总览第 3 节为准。
+开始前请先读 [总览与统一约定](README.md) 和仓库根目录 [README.md](../README.md)。本手册中的时间、坐标、路径口径均以总览第 3 节为准。
 
 ## 1. 你要做什么
 

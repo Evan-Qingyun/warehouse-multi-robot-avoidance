@@ -6,7 +6,7 @@
 >
 > **负责文件**：`conflict_detector.py`、`batch_runner.py`、`metrics.py`、消融配置、`results/main_table.csv`、`results/ablation_*.csv`（测试可放 `tests/test_C_*.py`）
 
-开始前请先读 [总览与统一约定](README.md) 和仓库根目录 [README.md](../../README.md)。冲突定义、时间下标、统计口径以总览第 3 节为准。
+开始前请先读 [总览与统一约定](README.md) 和仓库根目录 [README.md](../README.md)。冲突定义、时间下标、统计口径以总览第 3 节为准。
 
 ## 1. 你要做什么
 

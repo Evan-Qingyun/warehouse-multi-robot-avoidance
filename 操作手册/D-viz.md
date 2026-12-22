@@ -6,7 +6,7 @@
 >
 > **负责文件**：`animate.py`、`run_pipeline.py`、`pygame_demo.py`（可选）、`figures/final/`、报告与答辩材料
 
-开始前请先读 [总览与统一约定](README.md) 和仓库根目录 [README.md](../../README.md)。动画必须使用真实模块数据，不能手工画路径或修改指标。
+开始前请先读 [总览与统一约定](README.md) 和仓库根目录 [README.md](../README.md)。动画必须使用真实模块数据，不能手工画路径或修改指标。
 
 ## 1. 你要做什么
 

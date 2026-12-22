@@ -1,4 +1,6 @@
-# 四人工作手册总览
+# 操作手册
+
+仓储多机器人协同避碰系统 · 四人分工、工作步骤与教程
 
 本目录把项目中四位成员的工作内容、工作步骤和上手教程分别整理成了可以直接转发的手册：
 
@@ -9,7 +11,7 @@
 | C | 独立冲突检测与批量评测 | [C-eval.md](C-eval.md) | `feat/C-eval` | `conflict_detector.py`、`batch_runner.py`、`metrics.py`、消融配置、实验主表 |
 | D | 仿真、集成与报告 | [D-viz.md](D-viz.md) | `feat/D-viz` | `animate.py`、`run_pipeline.py`、`pygame_demo.py`、`figures/final/`、报告与答辩材料 |
 
-> 项目分支规则、文件归属和 Pull Request 流程以仓库根目录的 [README.md](../../README.md) 为准。本目录重点回答三个问题：**我负责什么、按什么步骤做、做成什么样算完成。**
+> 项目分支规则、文件归属和 Pull Request 流程以仓库根目录的 [README.md](../README.md) 为准。本目录重点回答三个问题：**我负责什么、按什么步骤做、做成什么样算完成。**
 
 ## 1. 项目主线
 
@@ -41,7 +43,7 @@ D：matplotlib 对比动画/GIF + 统一入口 + 报告与答辩
 已完成：
 
 - 远程仓库已建立 `main` 与 `dev` 两个分支，`dev` 上包含协作流程说明；
-- [interfaces.py](../../interfaces.py) 已定义 `GridMap`、`PlanResult`、`ConflictEvent`、`EvalRow`；
+- [interfaces.py](../interfaces.py) 已定义 `GridMap`、`PlanResult`、`ConflictEvent`、`EvalRow`；
 - `run_pipeline.py` 有可运行的 mock 骨架，`python run_pipeline.py` 输出 `pipeline mock OK`；
 - `.gitignore` 已调整为只放行最终实验主表、消融表和 `figures/final/` 下的最终图。
 
@@ -142,7 +144,7 @@ git commit -m "feat(A): 完成地图加载器"
 git push
 ```
 
-然后到 GitHub 发起 PR：**base 选 `dev`，compare 选自己的分支**。详细教程和提交信息模板见各成员手册的“提交、推送、提 PR”步骤以及根目录 [README.md](../../README.md)。
+然后到 GitHub 发起 PR：**base 选 `dev`，compare 选自己的分支**。详细教程和提交信息模板见各成员手册的“提交、推送、提 PR”步骤以及根目录 [README.md](../README.md)。
 
 ## 6. 遇到网络问题
 

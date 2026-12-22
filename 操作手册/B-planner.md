@@ -6,7 +6,7 @@
 >
 > **负责文件**：`reservation_table.py`、`space_time_astar.py`、`cooperative_planner.py`、`cost_model.py`、`conflict_resolver.py`（测试可放 `tests/test_B_*.py`）
 
-开始前请先读 [总览与统一约定](README.md) 和仓库根目录 [README.md](../../README.md)。时间、坐标、冲突、路径口径以总览第 3 节为准。
+开始前请先读 [总览与统一约定](README.md) 和仓库根目录 [README.md](../README.md)。时间、坐标、冲突、路径口径以总览第 3 节为准。
 
 ## 1. 你要做什么
 
