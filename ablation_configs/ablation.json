@@ -1,0 +1,23 @@
+{
+  "description": "C 的权重消融配置：纯时间协同 vs 双目标 w1 vs 双目标 w2（权重取自操作手册 3.6）",
+  "planners": [
+    {
+      "name": "cooperative_time",
+      "kind": "cooperative",
+      "weights": {"w_time": 1.0, "w_turn": 0.0, "w_wait": 0.0, "w_startstop": 0.0},
+      "use_resolver": false
+    },
+    {
+      "name": "cooperative_dual_w1",
+      "kind": "cooperative",
+      "weights": {"w_time": 1.0, "w_turn": 0.3, "w_wait": 0.2, "w_startstop": 0.1},
+      "use_resolver": true
+    },
+    {
+      "name": "cooperative_dual_w2",
+      "kind": "cooperative",
+      "weights": {"w_time": 1.0, "w_turn": 0.8, "w_wait": 0.5, "w_startstop": 0.3},
+      "use_resolver": true
+    }
+  ]
+}
